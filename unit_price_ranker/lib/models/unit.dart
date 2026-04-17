@@ -1,4 +1,5 @@
-// Used to organize unit options based on unit category
+// Used to organize unit options based on unit category.
+// Resource (AI): Used to generate unit enum, UnitCategoryExt, UnitSymbolExt
 
 enum UnitCategory { weight, volume, length, area, count }
 
@@ -67,6 +68,58 @@ extension UnitCategoryExt on Unit {
       // Count
       case Unit.piece:
         return UnitCategory.count;
+    }
+  }
+}
+
+extension UnitSymbolExt on Unit {
+  String get symbol {
+    switch (this) {
+      // Weight
+      case Unit.milligram:
+        return 'mg';
+      case Unit.gram:
+        return 'g';
+      case Unit.kilogram:
+        return 'kg';
+      case Unit.pound:
+        return 'lb';
+      case Unit.ounce:
+        return 'oz';
+
+      // Volume
+      case Unit.milliliter:
+        return 'mL';
+      case Unit.liter:
+        return 'L';
+
+      // Length
+      case Unit.millimeter:
+        return 'mm';
+      case Unit.centimeter:
+        return 'cm';
+      case Unit.meter:
+        return 'm';
+      case Unit.inch:
+        return 'in';
+      case Unit.foot:
+        return 'ft';
+
+      // Area
+      case Unit.squareMillimeter:
+        return 'mm²';
+      case Unit.squareCentimeter:
+        return 'cm²';
+      case Unit.squareMeter:
+        return 'm²';
+      case Unit.squareInch:
+        return 'in²';
+      case Unit.squareFoot:
+        return 'ft²';
+
+      // Count
+      case Unit.piece:
+        return 'pc';
     }
   }
 }
