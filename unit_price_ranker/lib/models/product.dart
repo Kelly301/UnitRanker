@@ -6,7 +6,7 @@ class Product {
   final String? name;
   final double price;
   final double unitValue;
-  final Unit unit; // Based on unit category -> units for that category
+  final Unit unit;
 
   Product({
     this.name,
