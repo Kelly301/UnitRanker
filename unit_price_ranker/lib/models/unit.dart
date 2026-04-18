@@ -1,5 +1,5 @@
 // Used to organize unit options based on unit category.
-// Resource (AI): Used to generate unit enum, UnitCategoryExt, UnitSymbolExt
+// Resource (AI): Used to generate unit enum, UnitCategoryExt, UnitSymbolExt, UnitConversionExt
 
 enum UnitCategory { weight, volume, length, area, count }
 
@@ -120,6 +120,58 @@ extension UnitSymbolExt on Unit {
       // Count
       case Unit.piece:
         return 'pc';
+    }
+  }
+}
+
+extension UnitConversionExt on Unit {
+  double get toBaseFactor {
+    switch (this) {
+      // Weight (base = gram)
+      case Unit.gram:
+        return 1;
+      case Unit.kilogram:
+        return 1000;
+      case Unit.pound:
+        return 453.592;
+      case Unit.ounce:
+        return 28.3495;
+      case Unit.milligram:
+        return 0.001;
+
+      // Volume (base = milliliter)
+      case Unit.milliliter:
+        return 1;
+      case Unit.liter:
+        return 1000;
+
+      // Length (base = meter)
+      case Unit.meter:
+        return 1;
+      case Unit.centimeter:
+        return 0.01;
+      case Unit.millimeter:
+        return 0.001;
+      case Unit.inch:
+        return 0.0254;
+      case Unit.foot:
+        return 0.3048;
+
+      // Area (base = square meter)
+      case Unit.squareMeter:
+        return 1;
+      case Unit.squareCentimeter:
+        return 0.0001;     // (0.01)^2
+      case Unit.squareMillimeter:
+        return 0.000001;   // (0.001)^2
+      case Unit.squareInch:
+        return 0.00064516;
+      case Unit.squareFoot:
+        return 0.092903;
+
+      // Count
+      case Unit.piece:
+        return 1;
     }
   }
 }
