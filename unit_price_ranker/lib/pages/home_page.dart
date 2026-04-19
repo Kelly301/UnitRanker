@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:unit_price_ranker/pages/rank_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -23,6 +24,7 @@ class _HomePageState extends State<HomePage> {
               'Select a unit category:',
               style: TextStyle(fontSize: 18),
             ),
+            // Reference (https://api.flutter.dev/flutter/material/DropdownMenu-class.html): Creating a drop-down menu with entries for each unit category
             DropdownMenu(
               enableFilter: false,
               enableSearch: false,
@@ -35,13 +37,18 @@ class _HomePageState extends State<HomePage> {
                 }
               },
               dropdownMenuEntries: <DropdownMenuEntry<String>>[
-                DropdownMenuEntry(value: "count", label: "Count"),
                 DropdownMenuEntry(value: "weight", label: "Weight"),
                 DropdownMenuEntry(value: "volume", label: "Volume"),
-                DropdownMenuEntry(value: "length", label: "Length/Distance"),
+                DropdownMenuEntry(value: "length", label: "Length"),
                 DropdownMenuEntry(value: "area", label: "Area"),
-                DropdownMenuEntry(value: "time", label: "Time"),
+                DropdownMenuEntry(value: "count", label: "Count"),
               ],
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => const RankPage())),
+              child: const Text('Start Comparing'),
             ),
           ],
         ),
