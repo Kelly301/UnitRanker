@@ -10,6 +10,7 @@ class RankPage extends StatefulWidget {
 class _RankPageState extends State<RankPage> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(appBar: AppBar(title: const Text('Products')),
+    );
   }
 }
