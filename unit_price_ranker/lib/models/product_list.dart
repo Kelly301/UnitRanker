@@ -1,6 +1,5 @@
 // Stored in App-State (provider)
 // Manages storing, adding, removing, and updating of products in product list
-<<<<<<< HEAD
 // Unit category is part of product list for easier saving/history option in the future
 
 import 'package:flutter/material.dart';
@@ -34,14 +33,4 @@ class ProductList extends ChangeNotifier {
     _products[index] = newProduct;
     notifyListeners();
   }
-=======
-
-import 'package:flutter/material.dart';
-import 'package:unit_price_ranker/models/product.dart';
-
-class ProductList extends ChangeNotifier {
-  List<Product> _products = [];
-
-  List<Product> get products => _products;
->>>>>>> 6ecc9470cf1a91a9e2bfab053acbbfd918a79e5e
 }
