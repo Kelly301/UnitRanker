@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:unit_price_ranker/models/product.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/models/unit.dart';
 
@@ -28,6 +29,24 @@ class _AddPageState extends State<AddPage> {
     unitValueController.dispose();
     unitController.dispose();
     super.dispose();
+  }
+
+  // Used AI to create submit method. Check validation on all forms connected to form key instance, if everything is valid then create a product and add product to product list. Finally, return to RankPage
+  void submit() {
+    final isValid = _formKey.currentState!.validate();
+
+    if (!isValid) return;
+
+    final product = Product(
+      name: nameController.text.trim(),
+      price: double.parse(priceController.text),
+      unitValue: double.parse(unitValueController.text),
+      unit: selectedUnit!,
+    );
+
+    context.read<ProductList>().addProduct(product);
+
+    Navigator.pop(context);
   }
 
   @override
