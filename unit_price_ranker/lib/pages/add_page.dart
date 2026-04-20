@@ -15,7 +15,8 @@ class _AddPageState extends State<AddPage> {
 
   final nameController = TextEditingController();
   final priceController = TextEditingController();
-  final quantityController = TextEditingController();
+  final unitValueController = TextEditingController();
+  final unitController = TextEditingController();
 
   Unit? selectedUnit;
 
@@ -24,7 +25,8 @@ class _AddPageState extends State<AddPage> {
     // Always dispose controllers
     nameController.dispose();
     priceController.dispose();
-    quantityController.dispose();
+    unitValueController.dispose();
+    unitController.dispose();
     super.dispose();
   }
 
@@ -41,60 +43,70 @@ class _AddPageState extends State<AddPage> {
       // I used AI to help with creating a ui template based on my planning design
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              decoration: const InputDecoration(
-                labelText: "Name",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            TextField(
-              decoration: const InputDecoration(
-                labelText: "Price*",
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 12),
-
-            TextField(
-              decoration: const InputDecoration(
-                labelText: "Weight*",
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 12),
-
-            DropdownMenu<Unit>(
-              label: const Text("Unit*"),
-              inputDecorationTheme: const InputDecorationTheme(
-                border: OutlineInputBorder(),
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 16,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextField(
+                controller: nameController,
+                decoration: const InputDecoration(
+                  labelText: "Name",
+                  border: OutlineInputBorder(),
                 ),
               ),
-              dropdownMenuEntries: filteredUnits.map((unit) {
-                return DropdownMenuEntry<Unit>(value: unit, label: unit.symbol);
-              }).toList(),
-              onSelected: (unit) {},
-            ),
+              const SizedBox(height: 12),
 
-            // Adds space between forms and add button
-            const SizedBox(height: 20),
-
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {},
-                child: const Text("Add Product"),
+              TextField(
+                controller: priceController,
+                decoration: const InputDecoration(
+                  labelText: "Price*",
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+
+              TextField(
+                controller: unitValueController,
+                decoration: const InputDecoration(
+                  labelText: "${toString(category!)}*",
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 12),
+
+              DropdownMenu<Unit>(
+                controller: unitController,
+                label: const Text("Unit*"),
+                inputDecorationTheme: const InputDecorationTheme(
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 16,
+                  ),
+                ),
+                dropdownMenuEntries: filteredUnits.map((unit) {
+                  return DropdownMenuEntry<Unit>(
+                    value: unit,
+                    label: unit.symbol,
+                  );
+                }).toList(),
+                onSelected: (unit) {},
+              ),
+
+              // Adds space between forms and add button
+              const SizedBox(height: 20),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  child: const Text("Add Product"),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -72,6 +72,23 @@ extension UnitCategoryExt on Unit {
   }
 }
 
+extension UnitCategoryLabel on UnitCategory {
+  String get label {
+    switch (this) {
+      case UnitCategory.weight:
+        return "Weight";
+      case UnitCategory.volume:
+        return "Volume";
+      case UnitCategory.length:
+        return "Length";
+      case UnitCategory.area:
+        return "Area";
+      case UnitCategory.count:
+        return "Count";
+    }
+  }
+}
+
 extension UnitSymbolExt on Unit {
   String get symbol {
     switch (this) {
@@ -161,9 +178,9 @@ extension UnitConversionExt on Unit {
       case Unit.squareMeter:
         return 1;
       case Unit.squareCentimeter:
-        return 0.0001;     // (0.01)^2
+        return 0.0001; // (0.01)^2
       case Unit.squareMillimeter:
-        return 0.000001;   // (0.001)^2
+        return 0.000001; // (0.001)^2
       case Unit.squareInch:
         return 0.00064516;
       case Unit.squareFoot:
