@@ -59,14 +59,14 @@ class _AddPageState extends State<AddPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Add Product')),
 
-      // I used AI to help with creating a ui template based on my planning design
+      // I used AI to help with creating a ui template based on my planning design. It also helped with validation logic.
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
-              TextField(
+              TextFormField(
                 controller: nameController,
                 decoration: const InputDecoration(
                   labelText: "Name",
@@ -75,27 +75,43 @@ class _AddPageState extends State<AddPage> {
               ),
               const SizedBox(height: 12),
 
-              TextField(
+              TextFormField(
                 controller: priceController,
                 decoration: const InputDecoration(
                   labelText: "Price*",
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
+                validator: (value) {
+                  if (value == null || value.isEmpty) return "Required";
+                  final number = double.tryParse(value);
+                  if (number == null) return "Invalid number";
+                  if (number <= 0) return "Must be > 0";
+                  return null;
+                },
               ),
+
               const SizedBox(height: 12),
 
-              TextField(
+              TextFormField(
                 controller: unitValueController,
                 decoration: InputDecoration(
                   labelText: "${category!.label}*",
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
+                validator: (value) {
+                  if (value == null || value.isEmpty) return "Required";
+                  final number = double.tryParse(value);
+                  if (number == null) return "Invalid number";
+                  if (number <= 0) return "Must be > 0";
+                  return null;
+                },
               ),
+
               const SizedBox(height: 12),
 
-              DropdownMenu<Unit>(
+              DropdownMenuFormField<Unit>(
                 controller: unitController,
                 label: const Text("Unit*"),
                 inputDecorationTheme: const InputDecorationTheme(
@@ -112,6 +128,10 @@ class _AddPageState extends State<AddPage> {
                   );
                 }).toList(),
                 onSelected: (unit) {},
+                validator: (value) {
+                  if (value == null) return "Required";
+                  return null;
+                },
               ),
 
               // Adds space between forms and add button
@@ -120,7 +140,7 @@ class _AddPageState extends State<AddPage> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: submit,
                   child: const Text("Add Product"),
                 ),
               ),
