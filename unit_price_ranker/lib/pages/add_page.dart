@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:unit_price_ranker/models/product_list.dart';
+import 'package:unit_price_ranker/models/unit.dart';
 
 class AddPage extends StatefulWidget {
   const AddPage({super.key});
@@ -8,8 +11,30 @@ class AddPage extends StatefulWidget {
 }
 
 class _AddPageState extends State<AddPage> {
+  final _formKey = GlobalKey<FormState>();
+
+  final nameController = TextEditingController();
+  final priceController = TextEditingController();
+  final quantityController = TextEditingController();
+
+  Unit? selectedUnit;
+
+  @override
+  void dispose() {
+    // Always dispose controllers
+    nameController.dispose();
+    priceController.dispose();
+    quantityController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final category = context.watch<ProductList>().category;
+    final filteredUnits = Unit.values
+        .where((unit) => unit.category == category)
+        .toList();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Add Product')),
 
@@ -44,21 +69,23 @@ class _AddPageState extends State<AddPage> {
             ),
             const SizedBox(height: 12),
 
-            DropdownButtonFormField<String>(
-              value: "g",
-              items: [
-                "g",
-                "kg",
-                "lb",
-              ].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-              onChanged: (value) {},
-              decoration: const InputDecoration(
-                labelText: "Unit*",
+            DropdownMenu<Unit>(
+              label: const Text("Unit*"),
+              inputDecorationTheme: const InputDecorationTheme(
                 border: OutlineInputBorder(),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 16,
+                ),
               ),
+              dropdownMenuEntries: filteredUnits.map((unit) {
+                return DropdownMenuEntry<Unit>(value: unit, label: unit.symbol);
+              }).toList(),
+              onSelected: (unit) {},
             ),
 
-            const Spacer(),
+            // Adds space between forms and add button
+            const SizedBox(height: 20),
 
             SizedBox(
               width: double.infinity,
