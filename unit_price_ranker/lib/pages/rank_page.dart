@@ -12,16 +12,21 @@ class RankPage extends StatefulWidget {
 class _RankPageState extends State<RankPage> {
   @override
   Widget build(BuildContext context) {
-    //final products = context.watch<ProductList>().products;
-    final products = [];
-
-    //final compareValue = context.watch<ProductList>().compareValue;
+    final products = context.watch<ProductList>().products;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Rank Products')),
 
       body: products.isEmpty
-          ? Center(child: Text('Press the button below!'))
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('No products to compare!'),
+                  Text('Add Products to see ranking.'),
+                ],
+              ),
+            )
           : Center(),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
@@ -30,6 +35,7 @@ class _RankPageState extends State<RankPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           FloatingActionButton(
+            heroTag: 'camera',
             onPressed: () {
               // TODO: camera action
             },
@@ -37,6 +43,7 @@ class _RankPageState extends State<RankPage> {
           ),
           const SizedBox(height: 12),
           FloatingActionButton(
+            heroTag: 'add',
             onPressed: () {
               // TODO: navigate to add product page
             },

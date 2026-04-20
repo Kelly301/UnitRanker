@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/pages/home_page.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(create: (_) => ProductList(), child: MainApp()),
+  );
 }
 
 class MainApp extends StatelessWidget {
