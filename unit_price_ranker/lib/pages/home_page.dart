@@ -6,7 +6,14 @@ import 'package:unit_price_ranker/models/unit.dart';
 import 'package:unit_price_ranker/pages/rank_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({
+    required this.darkMode,
+    required this.onThemeChanged,
+    super.key,
+  });
+
+  final bool darkMode;
+  final Function(bool) onThemeChanged;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -44,7 +51,20 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
+      appBar: AppBar(
+        title: const Text('Home'),
+        actions: [
+          IconButton(
+            icon: Icon(widget.darkMode ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () {
+              widget.onThemeChanged(!widget.darkMode);
+            },
+            tooltip: widget.darkMode
+                ? 'Switch to Light Mode'
+                : 'Switch to Dark Mode',
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
