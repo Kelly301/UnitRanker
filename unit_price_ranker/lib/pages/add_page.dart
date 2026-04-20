@@ -68,8 +68,8 @@ class _AddPageState extends State<AddPage> {
 
               TextField(
                 controller: unitValueController,
-                decoration: const InputDecoration(
-                  labelText: "${toString(category!)}*",
+                decoration: InputDecoration(
+                  labelText: "${category!.label}*",
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
