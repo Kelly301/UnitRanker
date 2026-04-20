@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:unit_price_ranker/managers/preferences_manager.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/models/unit.dart';
 import 'package:unit_price_ranker/pages/rank_page.dart';
@@ -12,6 +13,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _prefsManager = PreferencesManager.instance;
   UnitCategory? category;
 
   // Reference(AI and https://api.flutter.dev/flutter/material/AlertDialog-class.html): AI provided base code, then I checked documentation on the flutter website for understanding. Pop up alert where user may "cancel" to close the alert with no changes or "confirm" to setCategory, thus clearing product list and navigating to empty rankpage
