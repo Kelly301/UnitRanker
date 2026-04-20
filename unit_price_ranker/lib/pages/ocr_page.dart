@@ -10,6 +10,6 @@ class OCRPage extends StatefulWidget {
 class _OCRPageState extends State<OCRPage> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(appBar: AppBar(title: const Text('Scan Product')));
   }
 }

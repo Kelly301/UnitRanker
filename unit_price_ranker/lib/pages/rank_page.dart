@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
+import 'package:unit_price_ranker/pages/add_page.dart';
 import 'package:unit_price_ranker/pages/ocr_page.dart';
 
 class RankPage extends StatefulWidget {
@@ -45,9 +46,9 @@ class _RankPageState extends State<RankPage> {
           const SizedBox(height: 12),
           FloatingActionButton(
             heroTag: 'add',
-            onPressed: () {
-              // TODO: navigate to add product page
-            },
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (context) => const AddPage())),
             child: const Icon(Icons.add),
           ),
         ],
