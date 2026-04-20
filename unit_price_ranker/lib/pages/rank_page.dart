@@ -18,9 +18,12 @@ class _RankPageState extends State<RankPage> {
     final products = context.watch<ProductList>().products;
     final category = context.watch<ProductList>().category;
 
+    // String compareValue;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Rank Products')),
 
+      // Used AI for ui template and logic to display either message or products
       body: products.isEmpty
           ? Center(
               child: Column(
@@ -48,7 +51,8 @@ class _RankPageState extends State<RankPage> {
                       '${category!.label}: ${product.unitValue}${product.unit.symbol}',
                     ),
                     trailing: Text(
-                      '\$${product.unitPrice.toStringAsFixed(2)} / CompareValueHere', // adjust if ranking logic exists
+                      '\$${product.unitPrice.toStringAsFixed(2)} / ${product.unit.symbol}',
+                      style: TextStyle(fontSize: 16),
                     ),
                   ),
                 );
