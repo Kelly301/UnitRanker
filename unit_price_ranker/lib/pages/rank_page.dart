@@ -12,8 +12,10 @@ class RankPage extends StatefulWidget {
 class _RankPageState extends State<RankPage> {
   @override
   Widget build(BuildContext context) {
-    final products = context.watch<ProductList>().products;
-    final compareValue = context.watch<ProductList>().compareValue;
+    //final products = context.watch<ProductList>().products;
+    final products = [];
+
+    //final compareValue = context.watch<ProductList>().compareValue;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Rank Products')),
