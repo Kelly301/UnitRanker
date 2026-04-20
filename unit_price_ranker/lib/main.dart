@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:unit_price_ranker/managers/preferences_manager.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
@@ -31,13 +32,11 @@ class _MainAppState extends State<MainApp> {
   Future<void> _loadPreferences() async {
     final darkMode = await _prefsManager.getDarkMode();
 
-    setState(() {
-      _getDarkMode();
-    });
-  }
+    if (!mounted) return;
 
-  Future<void> _getDarkMode() async {
-    _darkMode = await _prefsManager.getDarkMode();
+    setState(() {
+      _darkMode = darkMode;
+    });
   }
 
   void _setDarkMode(bool value) async {
@@ -52,6 +51,8 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       title: 'Movie Tracker',
       theme: ThemeData(
+        // Reference (https://pub.dev/packages/google_fonts): Learend how to install package and use google fonts
+        textTheme: GoogleFonts.merriweatherTextTheme(),
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.primary,
           primary: AppColors.primary,
@@ -69,6 +70,9 @@ class _MainAppState extends State<MainApp> {
         ),
       ),
       darkTheme: ThemeData.dark().copyWith(
+        textTheme: GoogleFonts.merriweatherTextTheme(
+          ThemeData.dark().textTheme,
+        ),
         floatingActionButtonTheme: const FloatingActionButtonThemeData(
           backgroundColor: AppColors.secondary,
           foregroundColor: Colors.black,
