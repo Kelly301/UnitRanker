@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
+import 'package:unit_price_ranker/pages/ocr_page.dart';
 
 class RankPage extends StatefulWidget {
   const RankPage({super.key});
@@ -36,9 +37,9 @@ class _RankPageState extends State<RankPage> {
         children: [
           FloatingActionButton(
             heroTag: 'camera',
-            onPressed: () {
-              // TODO: camera action
-            },
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (context) => const OCRPage())),
             child: const Icon(Icons.camera_alt),
           ),
           const SizedBox(height: 12),

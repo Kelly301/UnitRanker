@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class OcrPage extends StatefulWidget {
-  const OcrPage({super.key});
+class OCRPage extends StatefulWidget {
+  const OCRPage({super.key});
 
   @override
-  State<OcrPage> createState() => _OcrPageState();
+  State<OCRPage> createState() => _OCRPageState();
 }
 
-class _OcrPageState extends State<OcrPage> {
+class _OCRPageState extends State<OCRPage> {
   @override
   Widget build(BuildContext context) {
     return const Placeholder();
