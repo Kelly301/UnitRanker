@@ -53,6 +53,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
+        centerTitle: true,
         actions: [
           IconButton(
             icon: Icon(widget.darkMode ? Icons.light_mode : Icons.dark_mode),
@@ -67,76 +68,90 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Text(
-              'Select a unit category:',
-              style: TextStyle(fontSize: 18),
-            ),
-            // Reference (https://api.flutter.dev/flutter/material/DropdownMenu-class.html): Creating a drop-down menu with entries for each unit category
-            DropdownMenu(
-              enableFilter: false,
-              enableSearch: false,
-              initialSelection: category,
-              onSelected: (value) {
-                setState(() {
-                  category = value;
-                });
-              },
-              dropdownMenuEntries: <DropdownMenuEntry<UnitCategory>>[
-                DropdownMenuEntry(value: UnitCategory.weight, label: "Weight"),
-                DropdownMenuEntry(value: UnitCategory.volume, label: "Volume"),
-                DropdownMenuEntry(value: UnitCategory.length, label: "Length"),
-                DropdownMenuEntry(value: UnitCategory.area, label: "Area"),
-                DropdownMenuEntry(value: UnitCategory.count, label: "Count"),
-              ],
-            ),
-            ElevatedButton(
-              onPressed: category == null
-                  ? null
-                  : () async {
-                      // context.read accesses the provider instance once in order to update/set the category
-                      final productList = context.read<ProductList>();
-                      final products = productList.products;
+        child: Center(
+          child: Column(
+            children: [
+              SizedBox(height: 200),
+              const Text(
+                'Select a unit category:',
+                style: TextStyle(fontSize: 18),
+              ),
+              // Reference (https://api.flutter.dev/flutter/material/DropdownMenu-class.html): Creating a drop-down menu with entries for each unit category
+              DropdownMenu(
+                enableFilter: false,
+                enableSearch: false,
+                initialSelection: category,
+                onSelected: (value) {
+                  setState(() {
+                    category = value;
+                  });
+                },
+                dropdownMenuEntries: <DropdownMenuEntry<UnitCategory>>[
+                  DropdownMenuEntry(
+                    value: UnitCategory.weight,
+                    label: "Weight",
+                  ),
+                  DropdownMenuEntry(
+                    value: UnitCategory.volume,
+                    label: "Volume",
+                  ),
+                  DropdownMenuEntry(
+                    value: UnitCategory.length,
+                    label: "Length",
+                  ),
+                  DropdownMenuEntry(value: UnitCategory.area, label: "Area"),
+                  DropdownMenuEntry(value: UnitCategory.count, label: "Count"),
+                ],
+              ),
+              SizedBox(height: 15),
+              ElevatedButton(
+                onPressed: category == null
+                    ? null
+                    : () async {
+                        // context.read accesses the provider instance once in order to update/set the category
+                        final productList = context.read<ProductList>();
+                        final products = productList.products;
 
-                      final hasProducts = products.isNotEmpty;
-                      final currentCategory = hasProducts
-                          ? products.first.unit.category
-                          : null;
+                        final hasProducts = products.isNotEmpty;
+                        final currentCategory = hasProducts
+                            ? products.first.unit.category
+                            : null;
 
-                      final isSameCategory =
-                          hasProducts && currentCategory == category;
-                      final isDifferentCategory =
-                          hasProducts && currentCategory != category;
+                        final isSameCategory =
+                            hasProducts && currentCategory == category;
+                        final isDifferentCategory =
+                            hasProducts && currentCategory != category;
 
-                      // Case 1: same category → just navigate
-                      if (isSameCategory) {
+                        // Case 1: same category → just navigate
+                        if (isSameCategory) {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const RankPage()),
+                          );
+                          return;
+                        }
+
+                        // Case 2: different category → confirm first
+                        if (isDifferentCategory) {
+                          final confirmed = await confirmCategoryChange(
+                            context,
+                          );
+                          if (!context.mounted || confirmed != true) return;
+                        }
+
+                        // Case 3: no products OR confirmed change → set category
+                        productList.setCategory(category!);
+
+                        // Navigate
+                        if (!context.mounted) return;
+
                         Navigator.of(context).push(
                           MaterialPageRoute(builder: (_) => const RankPage()),
                         );
-                        return;
-                      }
-
-                      // Case 2: different category → confirm first
-                      if (isDifferentCategory) {
-                        final confirmed = await confirmCategoryChange(context);
-                        if (!context.mounted || confirmed != true) return;
-                      }
-
-                      // Case 3: no products OR confirmed change → set category
-                      productList.setCategory(category!);
-
-                      // Navigate
-                      if (!context.mounted) return;
-
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const RankPage()),
-                      );
-                    },
-              child: const Text('Start Comparing'),
-            ),
-          ],
+                      },
+                child: const Text('Start Comparing'),
+              ),
+            ],
+          ),
         ),
       ),
     );
