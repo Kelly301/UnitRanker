@@ -56,7 +56,7 @@ class _HomePageState extends State<HomePage> {
             DropdownMenu(
               enableFilter: false,
               enableSearch: false,
-              initialSelection: UnitCategory.weight,
+              initialSelection: category,
               onSelected: (value) {
                 setState(() {
                   category = value;
@@ -73,25 +73,45 @@ class _HomePageState extends State<HomePage> {
             ElevatedButton(
               onPressed: category == null
                   ? null
-                  : () {
-                      // Accesses the provider instance once in order to update/set the category
-                      final products = context.read<ProductList>().products;
-                      // Setting category will clear product list, only do so after checks
-                      if (products.isEmpty ||
-                          products[0].unit.category != category) {
-                        // Warns user that changing a previously selected category (will clear products in the list)
-                        if (products[0].unit.category != category) {}
+                  : () async {
+                      // context.read accesses the provider instance once in order to update/set the category
+                      final productList = context.read<ProductList>();
+                      final products = productList.products;
 
-                        context.read<ProductList>().setCategory(category!);
+                      final hasProducts = products.isNotEmpty;
+                      final currentCategory = hasProducts
+                          ? products.first.unit.category
+                          : null;
+
+                      final isSameCategory =
+                          hasProducts && currentCategory == category;
+                      final isDifferentCategory =
+                          hasProducts && currentCategory != category;
+
+                      // Case 1: same category → just navigate
+                      if (isSameCategory) {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const RankPage()),
+                        );
+                        return;
                       }
 
+                      // Case 2: different category → confirm first
+                      if (isDifferentCategory) {
+                        final confirmed = await confirmCategoryChange(context);
+                        if (!context.mounted || confirmed != true) return;
+                      }
+
+                      // Case 3: no products OR confirmed change → set category
+                      productList.setCategory(category!);
+
+                      // Navigate
+                      if (!context.mounted) return;
+
                       Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const RankPage(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const RankPage()),
                       );
                     },
-
               child: const Text('Start Comparing'),
             ),
           ],
