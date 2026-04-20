@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/pages/add_page.dart';
 import 'package:unit_price_ranker/pages/ocr_page.dart';
+import 'package:unit_price_ranker/models/unit.dart';
 
 class RankPage extends StatefulWidget {
   const RankPage({super.key});
@@ -15,6 +16,7 @@ class _RankPageState extends State<RankPage> {
   @override
   Widget build(BuildContext context) {
     final products = context.watch<ProductList>().products;
+    final category = context.watch<ProductList>().category;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Rank Products')),
@@ -29,7 +31,29 @@ class _RankPageState extends State<RankPage> {
                 ],
               ),
             )
-          : Center(),
+          : ListView.builder(
+              itemCount: products.length,
+              itemBuilder: (context, index) {
+                final product = products[index];
+
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  child: ListTile(
+                    title: Text(product.name == null ? "" : product.name!),
+                    subtitle: Text(
+                      'Price: ${product.price} | '
+                      '${category!.label}: ${product.unitValue}${product.unit.symbol}',
+                    ),
+                    trailing: Text(
+                      '\$${product.unitPrice.toStringAsFixed(2)} / CompareValueHere', // adjust if ranking logic exists
+                    ),
+                  ),
+                );
+              },
+            ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
 
