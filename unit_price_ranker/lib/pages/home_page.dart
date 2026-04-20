@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:unit_price_ranker/models/product_list.dart';
+import 'package:unit_price_ranker/models/unit.dart';
 import 'package:unit_price_ranker/pages/rank_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -9,7 +12,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  //final _unitCategory;
+  UnitCategory? category;
 
   @override
   Widget build(BuildContext context) {
@@ -28,26 +31,34 @@ class _HomePageState extends State<HomePage> {
             DropdownMenu(
               enableFilter: false,
               enableSearch: false,
-              onSelected: (unit) {
-                if (unit != null) {
-                  setState(() {
-                    // Set Unit Category here (provider)
-                    //_unitCategory = unit;
-                  });
-                }
+              //initialSelection: UnitCategory.weight,
+              onSelected: (value) {
+                setState(() {
+                  category = value;
+                });
               },
-              dropdownMenuEntries: <DropdownMenuEntry<String>>[
-                DropdownMenuEntry(value: "weight", label: "Weight"),
-                DropdownMenuEntry(value: "volume", label: "Volume"),
-                DropdownMenuEntry(value: "length", label: "Length"),
-                DropdownMenuEntry(value: "area", label: "Area"),
-                DropdownMenuEntry(value: "count", label: "Count"),
+              dropdownMenuEntries: <DropdownMenuEntry<UnitCategory>>[
+                DropdownMenuEntry(value: UnitCategory.weight, label: "Weight"),
+                DropdownMenuEntry(value: UnitCategory.volume, label: "Volume"),
+                DropdownMenuEntry(value: UnitCategory.length, label: "Length"),
+                DropdownMenuEntry(value: UnitCategory.area, label: "Area"),
+                DropdownMenuEntry(value: UnitCategory.count, label: "Count"),
               ],
             ),
             ElevatedButton(
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (context) => const RankPage())),
+              onPressed: category == null
+                  ? null
+                  : () {
+                      // Accesses the provider instance once in order to update/set the category
+                      context.read<ProductList>().setCategory(category!);
+
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const RankPage(),
+                        ),
+                      );
+                    },
+
               child: const Text('Start Comparing'),
             ),
           ],
