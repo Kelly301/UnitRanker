@@ -127,7 +127,9 @@ class _AddPageState extends State<AddPage> {
                     label: unit.symbol,
                   );
                 }).toList(),
-                onSelected: (unit) {},
+                onSelected: (unit) {
+                  selectedUnit = unit;
+                },
                 validator: (value) {
                   if (value == null) return "Required";
                   return null;
