@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:unit_price_ranker/managers/preferences_manager.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/pages/home_page.dart';
+import 'package:unit_price_ranker/styling/app_colors.dart';
 
 void main() {
   runApp(
@@ -50,7 +51,36 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Movie Tracker',
-      theme: _darkMode ? ThemeData.dark() : ThemeData.light(),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          primary: AppColors.primary,
+          secondary: AppColors.secondary,
+          tertiary: AppColors.accent,
+          surface: Colors.white,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+        ),
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: AppColors.secondary,
+          foregroundColor: Colors.white,
+        ),
+      ),
+      darkTheme: ThemeData.dark().copyWith(
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: AppColors.secondary,
+          foregroundColor: Colors.black,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.secondary,
+            foregroundColor: Colors.black,
+          ),
+        ),
+      ),
+      themeMode: _darkMode ? ThemeMode.dark : ThemeMode.light,
       home: Scaffold(
         body: Center(
           child: HomePage(darkMode: _darkMode, onThemeChanged: _setDarkMode),
