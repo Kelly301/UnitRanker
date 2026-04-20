@@ -15,6 +15,7 @@ class ProductList extends ChangeNotifier {
 
   void setCategory(UnitCategory category) {
     _category = category;
+    products.clear;
     notifyListeners();
   }
 

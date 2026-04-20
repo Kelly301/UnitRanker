@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
             DropdownMenu(
               enableFilter: false,
               enableSearch: false,
-              //initialSelection: UnitCategory.weight,
+              initialSelection: UnitCategory.weight,
               onSelected: (value) {
                 setState(() {
                   category = value;
@@ -50,7 +50,15 @@ class _HomePageState extends State<HomePage> {
                   ? null
                   : () {
                       // Accesses the provider instance once in order to update/set the category
-                      context.read<ProductList>().setCategory(category!);
+                      final products = context.read<ProductList>().products;
+                      // Setting category will clear product list, only do so after checks
+                      if (products.isEmpty ||
+                          products[0].unit.category != category) {
+                        // Warns user that changing a previously selected category (will clear products in the list)
+                        if (products[0].unit.category != category) {}
+
+                        context.read<ProductList>().setCategory(category!);
+                      }
 
                       Navigator.of(context).push(
                         MaterialPageRoute(
