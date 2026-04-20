@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:unit_price_ranker/models/product.dart';
 import 'package:unit_price_ranker/models/product_list.dart';
 import 'package:unit_price_ranker/pages/add_page.dart';
 import 'package:unit_price_ranker/pages/ocr_page.dart';
-import 'package:unit_price_ranker/models/unit.dart';
 import 'package:unit_price_ranker/widgets/product_card.dart';
 
 class RankPage extends StatefulWidget {
@@ -68,7 +66,7 @@ class _RankPageState extends State<RankPage> {
 
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
 
-      floatingActionButton: Column(
+      floatingActionButton: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           FloatingActionButton(
@@ -78,7 +76,7 @@ class _RankPageState extends State<RankPage> {
             ).push(MaterialPageRoute(builder: (context) => const OCRPage())),
             child: const Icon(Icons.camera_alt),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(width: 12),
           FloatingActionButton(
             heroTag: 'add',
             onPressed: () => Navigator.of(
