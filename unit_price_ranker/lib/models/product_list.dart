@@ -13,6 +13,15 @@ class ProductList extends ChangeNotifier {
   List<Product> get products => _products;
   UnitCategory? get category => _category;
 
+  // Unsed AI to create sorting logic that cal be called in the rank page without mutating original products list
+  List<Product> get rankedProducts {
+    final ranked = [...products];
+
+    ranked.sort((a, b) => a.unitPrice.compareTo(b.unitPrice));
+
+    return ranked;
+  }
+
   void setCategory(UnitCategory category) {
     _category = category;
     products.clear;
