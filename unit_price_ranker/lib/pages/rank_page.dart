@@ -8,7 +8,14 @@ import 'package:unit_price_ranker/models/unit.dart';
 import 'package:unit_price_ranker/widgets/product_card.dart';
 
 class RankPage extends StatefulWidget {
-  const RankPage({super.key});
+  const RankPage({
+    required this.darkMode,
+    required this.onThemeChanged,
+    super.key,
+  });
+
+  final bool darkMode;
+  final Function(bool) onThemeChanged;
 
   @override
   State<RankPage> createState() => _RankPageState();
@@ -24,14 +31,28 @@ class _RankPageState extends State<RankPage> {
     // String compareValue;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Rank Products')),
+      appBar: AppBar(
+        title: const Text('Rank Products'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: Icon(widget.darkMode ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () {
+              widget.onThemeChanged(!widget.darkMode);
+            },
+            tooltip: widget.darkMode
+                ? 'Switch to Light Mode'
+                : 'Switch to Dark Mode',
+          ),
+        ],
+      ),
 
       // Used AI for ui template and logic to display either message or products
       body: products.isEmpty
           ? Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  SizedBox(height: 350),
                   Text('No products to compare!'),
                   Text('Add Products to see ranking.'),
                 ],

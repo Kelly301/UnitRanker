@@ -57,7 +57,7 @@ class _AddPageState extends State<AddPage> {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Product')),
+      appBar: AppBar(title: const Text('Add Product'), centerTitle: true),
 
       // I used AI to help with creating a ui template based on my planning design. It also helped with validation logic.
       body: Padding(

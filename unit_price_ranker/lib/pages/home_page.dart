@@ -125,7 +125,12 @@ class _HomePageState extends State<HomePage> {
                         // Case 1: same category → just navigate
                         if (isSameCategory) {
                           Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => const RankPage()),
+                            MaterialPageRoute(
+                              builder: (_) => RankPage(
+                                darkMode: widget.darkMode,
+                                onThemeChanged: widget.onThemeChanged,
+                              ),
+                            ),
                           );
                           return;
                         }
@@ -145,7 +150,12 @@ class _HomePageState extends State<HomePage> {
                         if (!context.mounted) return;
 
                         Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const RankPage()),
+                          MaterialPageRoute(
+                            builder: (_) => RankPage(
+                              darkMode: widget.darkMode,
+                              onThemeChanged: widget.onThemeChanged,
+                            ),
+                          ),
                         );
                       },
                 child: const Text('Start Comparing'),
