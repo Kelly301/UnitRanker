@@ -14,6 +14,31 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   UnitCategory? category;
 
+  // Reference(AI and https://api.flutter.dev/flutter/material/AlertDialog-class.html): AI provided base code, then I checked documentation on the flutter website for understanding. Pop up alert where user may "cancel" to close the alert with no changes or "confirm" to setCategory, thus clearing product list and navigating to empty rankpage
+  Future<bool> confirmCategoryChange(BuildContext context) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text("Change unit category?"),
+        content: const Text(
+          "This will clear all current products from your list.",
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text("Continue"),
+          ),
+        ],
+      ),
+    );
+
+    return result == true;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
